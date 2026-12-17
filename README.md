@@ -39,11 +39,13 @@ Quit noTunes Local before enabling Tystnad. Tystnad pauses its own launch handli
 
 **Allow Next Launch** applies once per new process. A system launch can use that allowance. Choose **Cancel Allowance** if you change your mind. Restarting Tystnad clears the one-time exception. The menu shows an exclamation mark if a quit request fails or Music stays open.
 
+Choose **Hide Menu Bar Icon** to keep Tystnad running without its icon. Open the app again from Finder or Spotlight to show the menu. Choose the command again to bring the icon back.
+
 ## Access and limits
 
 Tystnad uses workspace launch and termination notifications. It does not intercept media keys or distinguish a deliberate launch from an automatic launch. A session that was already running when you started Tystnad stays open. Tystnad never force-quits Music and does not launch a replacement app. Music may appear briefly or ask for confirmation before quitting.
 
-The app stores the blocking preference locally. It does not require Accessibility or screen capture. It targets Music on macOS and excludes legacy iTunes. The tests exercise the launch policy with synthetic process identifiers. They never start or quit Music.
+The app stores the blocking and icon preferences locally. It does not require Accessibility or screen capture. It targets Music on macOS and excludes legacy iTunes. The tests exercise the launch policy with synthetic process identifiers. They never start or quit Music.
 
 ## Updates and removal
 
