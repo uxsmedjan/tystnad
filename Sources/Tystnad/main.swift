@@ -24,14 +24,37 @@ final class Tystnad: NSObject, NSApplicationDelegate, NSMenuDelegate {
         events.addObserver(self, selector: #selector(starting), name: NSWorkspace.didLaunchApplicationNotification, object: nil)
         events.addObserver(self, selector: #selector(ended), name: NSWorkspace.didTerminateApplicationNotification, object: nil)
         updateMark()
+        bar.isVisible = !settings.bool(forKey: "hideIcon")
         if settings.object(forKey: "enabled") == nil {
             DispatchQueue.main.async { self.bar.button?.performClick(nil) }
         }
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
-        bar.button?.performClick(nil)
+        bar.isVisible = true
+        // A hidden icon needs a moment to get its place in the menu bar before the menu can open from it.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { self.bar.button?.performClick(nil) }
         return true
+    }
+
+    func menuDidClose(_ menu: NSMenu) {
+        DispatchQueue.main.async { self.bar.isVisible = !self.settings.bool(forKey: "hideIcon") }
+    }
+
+    private func toggleIcon() {
+        let hide = !settings.bool(forKey: "hideIcon")
+        if hide {
+            let alert = NSAlert()
+            alert.messageText = tr("Hide the menu bar icon?", "Dölja ikonen i menyraden?")
+            alert.informativeText = tr("Tystnad keeps running. Open the app again from Finder or Spotlight to show this menu.",
+                                       "Tystnad fortsätter att köras. Öppna appen igen från Finder eller Spotlight för att visa menyn.")
+            alert.addButton(withTitle: tr("Hide", "Dölj"))
+            alert.addButton(withTitle: tr("Cancel", "Avbryt"))
+            NSApp.activate()
+            guard alert.runModal() == .alertFirstButtonReturn else { return }
+        }
+        settings.set(hide, forKey: "hideIcon")
+        bar.isVisible = !hide
     }
 
     @objc private func starting(_ event: Notification) {
@@ -145,6 +168,9 @@ final class Tystnad: NSObject, NSApplicationDelegate, NSMenuDelegate {
         } else {
             menu.command(tr("Pause Blocking", "Pausa blockering"), symbol: "pause") { [weak self] in self?.setMode(.paused) }
         }
+        menu.addItem(.separator())
+        menu.command(tr("Hide Menu Bar Icon", "Dölj ikonen i menyraden")) { [weak self] in self?.toggleIcon() }
+            .state = settings.bool(forKey: "hideIcon") ? .on : .off
         menu.addFooter("Tystnad")
     }
 }
