@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleIdentifier</key>
-	<string>io.github.uxsmedjan.tonvakt</string>
+	<string>io.github.uxsmedjan.tystnad</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleLocalizations</key>
@@ -12,15 +12,15 @@
 		<string>sv</string>
 	</array>
 	<key>CFBundleName</key>
-	<string>Tonvakt</string>
+	<string>Tystnad</string>
 	<key>CFBundleDisplayName</key>
-	<string>Tonvakt</string>
+	<string>Tystnad</string>
 	<key>CFBundleExecutable</key>
-	<string>Tonvakt</string>
+	<string>Tystnad</string>
 	<key>CFBundleIconFile</key>
-	<string>TonvaktIcon</string>
+	<string>TystnadIcon</string>
 	<key>CFBundleIconName</key>
-	<string>TonvaktIcon</string>
+	<string>TystnadIcon</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>

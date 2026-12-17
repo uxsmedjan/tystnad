@@ -1,6 +1,6 @@
 import AppKit
 
-final class Tonvakt: NSObject, NSApplicationDelegate, NSMenuDelegate {
+final class Tystnad: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private let bar = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
     private let menu = NSMenu()
     private let settings = UserDefaults.standard
@@ -109,16 +109,16 @@ final class Tonvakt: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     private func updateMark() {
         let button = bar.button
-        button?.image = menuMark("Tonvakt", fallback: "waveform")
+        button?.image = menuMark("Tystnad", fallback: "waveform")
         button?.appearsDisabled = conflict || policy.mode == .paused
         button?.title = lastFailure ? "!" : policy.mode == .allowOnce ? "¹" : ""
-        button?.toolTip = "Tonvakt · " + label
-        button?.setAccessibilityLabel("Tonvakt · " + label)
+        button?.toolTip = "Tystnad · " + label
+        button?.setAccessibilityLabel("Tystnad · " + label)
     }
 
     func menuNeedsUpdate(_ menu: NSMenu) {
         menu.removeAllItems()
-        menu.addItem(.sectionHeader(title: "Tonvakt"))
+        menu.addItem(.sectionHeader(title: "Tystnad"))
         menu.note(label)
         if conflict {
             menu.note(tr("Quit the old utility before enabling.", "Avsluta den gamla appen först."))
@@ -135,8 +135,8 @@ final class Tonvakt: NSObject, NSApplicationDelegate, NSMenuDelegate {
             menu.command(tr("Enable Blocking…", "Aktivera blockering…"), symbol: "waveform") { [weak self] in
                 let alert = NSAlert()
                 alert.messageText = tr("Block new Music launches?", "Blockera nya starter av Musik?")
-                alert.informativeText = tr("Tonvakt asks Music to quit even if you open it yourself. A session already running will continue. Choose Allow Next Launch to listen once.",
-                                           "Tonvakt ber Musik avsluta även när du öppnar appen själv. En pågående session får fortsätta. Välj Tillåt nästa start för att lyssna en gång.")
+                alert.informativeText = tr("Tystnad asks Music to quit even if you open it yourself. A session already running will continue. Choose Allow Next Launch to listen once.",
+                                           "Tystnad ber Musik avsluta även när du öppnar appen själv. En pågående session får fortsätta. Välj Tillåt nästa start för att lyssna en gång.")
                 alert.addButton(withTitle: tr("Enable", "Aktivera"))
                 alert.addButton(withTitle: tr("Cancel", "Avbryt"))
                 NSApp.activate()
@@ -145,12 +145,12 @@ final class Tonvakt: NSObject, NSApplicationDelegate, NSMenuDelegate {
         } else {
             menu.command(tr("Pause Blocking", "Pausa blockering"), symbol: "pause") { [weak self] in self?.setMode(.paused) }
         }
-        menu.addFooter("Tonvakt")
+        menu.addFooter("Tystnad")
     }
 }
 
 let app = NSApplication.shared
-let delegate = Tonvakt()
+let delegate = Tystnad()
 app.setActivationPolicy(.accessory)
 app.delegate = delegate
 app.run()

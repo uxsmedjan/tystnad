@@ -1,5 +1,5 @@
 import XCTest
-@testable import Tonvakt
+@testable import Tystnad
 
 final class PolicyTests: XCTestCase {
     let music = "com.apple.Music"
